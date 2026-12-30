@@ -1,4 +1,6 @@
 export default {
+  "12 月调图后时刻表": "December timetable update",
+  "默认使用 12 月 30 日时刻表，可在“数据库日期”切回 11 月 24 日。新版 T、K 按动车显示，线路由 OSM 路网推算，缺线区间仍可查看到发时间。": "The December 30 timetable is now the default. Choose November 24 under Database date to view the previous timetable. T and K services now appear as EMUs. Routes are inferred from OSM. Arrival and departure times remain available where tracks are missing.",
   "深浅底图来自 OpenFreeMap，无法连接时使用 OSM 栅格的备用视觉样式。铁路几何 © OpenStreetMap contributors，ODbL 1.0；OSM 路网日期与推算来源见自动审计记录；时刻表与上游线路走向快照见版本说明。": "Basemaps use OpenFreeMap, with an OSM raster fallback when unavailable. Railway geometry © OpenStreetMap contributors, ODbL 1.0. See the routing audit for OSM dates and inference provenance, and the snapshot metadata for timetable attribution.",
   "选择始发站：": "Choose departure:",
   "从地图或以下选项选择": "Choose on the map or below",
@@ -40,7 +42,7 @@ export default {
   "数据库版本列表加载失败": "Failed to load database versions",
   "数据库版本不匹配": "Database version mismatch",
   "信息": "Information",
-  "G/D 车次": "G/D services",
+  "高铁／动车": "HSR / EMU",
   "C/S 车次": "C/S services",
   "其他车次": "Other services",
   "更新日志": "Changelog",

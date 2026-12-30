@@ -4,15 +4,15 @@
 
 ## 数据来源与范围
 
-默认读取 `public/timetable/data.json`，来源 [wensimehrp/chinese-railway-gtfs](https://github.com/wensimehrp/chinese-railway-gtfs)，最新接入发布版本 `gtfs-20261124-112841`。发布于 2026-11-24，3250 个站点、11569 趟车次、463 组开行日记录；记录范围 2026-11-09 至 2027-02-13。运行数据由 RailGo-Parser 获取，坐标采用 OSM / WGS84。数据以 CC BY 4.0 发布，作者 wensimehrp (Jeremy Gao)。原 GTFS SHA-256、版本、来源、日期范围保存在 metadata。
+默认读取 `public/timetable/data.json`，来源 [wensimehrp/chinese-railway-gtfs](https://github.com/wensimehrp/chinese-railway-gtfs)，最新接入发布版本 `gtfs-20261230-074004`。发布于 2026-12-30，3335 个站点、13759 条车次记录、517 组开行日记录，记录范围 2026-12-15 至 2027-03-21。地图默认打开新版，可通过“数据库日期”切回 2026-11-24。运行数据由 RailGo-Parser 获取，坐标采用 OSM / WGS84。数据以 CC BY 4.0 发布，作者 wensimehrp (Jeremy Gao)。原 GTFS SHA-256、版本、来源、日期范围保存在 metadata。
 
 这是一份第三方真实时刻表快照，不是 12306 实时余票接口；未查询临时停运或实时变更，不能把记录范围理解为每天都完整覆盖全国列车。按所选**乘车站当地日期**和服务日历计算，同一趟列车跨午夜后会换算始发日期。时刻详情显示到达、发车及相对乘车日的跨日信息。不推导换乘或反向列车。
 
-`public/timetable/routes.json` 为 v2 逐车次经由库。每趟车保留自身 GTFS shape，并按 `train_id + operator + category + 有向停站序列` 校验；相同站点对可以有多条不同几何，不再复用第一趟车的路径。端点匹配容差从 5km 收紧到 750m，并拒绝同点吸附或站序回退。上游形状当前覆盖 63570 个车次区间；其余区间自动在保留属性的 OSM 铁路图中逐站寻路。原始形状优先，不用推算结果覆盖它。每个推算区间记录 OSM way ID、线路名称、吸附距离、线路类别、运营方与数据日期，并明确标记为“OSM 推算经由”。本次全量扫描 11569 趟车、96806 个停站区间，补齐 33236 个，合计覆盖 96806 个（100%），剩余 0 个未通过约束检查。全量覆盖数字与所有未解决区间见 `public/timetable/routing-audit.json`，不需要人工逐条发现缺线。来源走向仍不等同于逐段核验的官方经由。许可证见 `public/timetable/LICENSE.txt`。
+`public/timetable/routes.json` 为 v2 逐车次经由库。12 月 30 日的 GTFS 缺少线路形状，本站按新版停站顺序、车种和运营方在 2026-10-22 的 OSM 中国铁路路网上逐段推算。108599 个车次区间中 107790 个有推算线路（99.26%），其余 809 个区间涉及 120 对车站。线路仅供参考，缺线区间保留时刻表，详见 `public/timetable/routing-audit.json`。许可证见 `public/timetable/LICENSE.txt`。
 
-车种区分 G/D/C 与普速 Z/K/T/V/N/Y/L 等；D/C 不被一律视为专用高速线。普速车可以保留自身来源路径中的兰新等混跑例外，不用字头全局禁用高速线。[12306 官方公告](https://www.12306.cn/mormhweb/zxdt_news/202306/t20230629_39558.html)提供了部分普速列车改经兰新客专的依据，但这里不将该历史公告当作所有现行班次的通行许可。
+依据 [RailGo-Parser 的车次分类](https://github.com/RailGoApps/RailGo-Parser/commit/0468d343aafc2982894154314855cc4862ccd906)，从 2026-12-28 起发布的快照将 T、K 归为动车，与 D 同组。历史库保留原有分类。普速车可以保留自身来源路径中的兰新等混跑例外，不用字头全局禁用高速线。[12306 官方公告](https://www.12306.cn/mormhweb/zxdt_news/202306/t20230629_39558.html)提供了部分普速列车改经兰新客专的依据，但这里不将该历史公告当作所有现行班次的通行许可。
 
-上游统一 agency_id=CR，实际包含广东城际。`config/rail-operators.json` 以广东城际特色停站、地域范围与 C/S 字头组合识别 325 趟广东城际车次，独立标为 GDIC，不能和国铁经由混用；不能仅凭 C 字头判断运营商。配置记录广州地铁／政府公告的来源，未识别项目仍标记“源数据标注”，不冒充已完成全部运营方核验。qETRC 导入车次没有匹配来源身份时不借用这些路径。
+上游统一 agency_id=CR，实际包含广东城际。`config/rail-operators.json` 以广东城际特色停站、地域范围与 C/S 字头组合识别 328 趟广东城际车次，独立标为 GDIC，不能和国铁经由混用；不能仅凭 C 字头判断运营商。配置记录广州地铁／政府公告的来源，未识别项目仍标记“源数据标注”，不冒充已完成全部运营方核验。qETRC 导入车次没有匹配来源身份时不借用这些路径。
 
 ## 开发与验证
 
@@ -36,7 +36,10 @@ npm run build
 也可使用已下载的 GTFS，锁定版本以复现：
 
 ```sh
-python scripts/update-timetable.py /absolute/path/output_gtfs.zip gtfs-20261124-112841
+python scripts/update-timetable.py /absolute/path/output_gtfs.zip gtfs-20261230-074004
+python scripts/fetch-osm-rail-index.py --output .cache/rail-index
+python scripts/build-osm-inferred-routes.py --index .cache/rail-index --cache .cache/graph-20261022.json.gz
+python scripts/summarize-route-gaps.py
 node scripts/fill-timetable-routes.mjs
 ```
 
@@ -70,7 +73,7 @@ qETRC 解析工具和测试保留供开发使用，不作为公开页面功能�
 
 ## 自动审计和 OSM 补线
 
-本次使用数据时间为 2026-11-24 的 Geofabrik 中国及老挝原始 OSM PBF，保留线路名、运营方、highspeed、maxspeed、gauge、usage、service 等标签，按真实共享 OSM 节点连接铁路拓扑；不连接地图上交叉但不同层的轨道，不跨断点造直线。普速不进入未经核实的高速线；石太、衡柳、秦沈、兰渝、怀衡、昌福、南龙、衢九按有出处的混跑走廊、名称和地理范围放行，规则见 `config/mixed-traffic-corridors.json`。太原局部共用低速接入轨道还要求该车停靠太原，具体股道仍属 OSM 推断，不代表官方运行图。兰新客专例外需要该车停站证据；广东城际与国铁隔离。24 个明显错位或同名误配站点按同名、局部唯一且接入铁路的 OSM 站点校正，原坐标、OSM 节点 ID 和数据日期见 `config/station-coordinate-overrides.json`。生成器仅在原坐标仍匹配审阅记录时应用修正，并清除旧坐标对应的失效形状。其余站点优先使用时刻表坐标，必要时仅尝试 3km 内同名 OSM 站点锚点并记录匹配。客运会让线允许带惩罚通行，编组场与专用支线排除。广州白云改造后旧货运标签的局部修正、广茂客车北绕广珠线的限定例外及出处见 `config/osm-routing-overrides.json`。
+11 月历史库使用数据时间为 2026-11-24 的 Geofabrik 中国及老挝原始 OSM PBF，保留线路名、运营方、highspeed、maxspeed、gauge、usage、service 等标签，按真实共享 OSM 节点连接铁路拓扑；不连接地图上交叉但不同层的轨道，不跨断点造直线。普速不进入未经核实的高速线；石太、衡柳、秦沈、兰渝、怀衡、昌福、南龙、衢九按有出处的混跑走廊、名称和地理范围放行，规则见 `config/mixed-traffic-corridors.json`。太原局部共用低速接入轨道还要求该车停靠太原，具体股道仍属 OSM 推断，不代表官方运行图。兰新客专例外需要该车停站证据；广东城际与国铁隔离。24 个明显错位或同名误配站点按同名、局部唯一且接入铁路的 OSM 站点校正，原坐标、OSM 节点 ID 和数据日期见 `config/station-coordinate-overrides.json`。生成器仅在原坐标仍匹配审阅记录时应用修正，并清除旧坐标对应的失效形状。其余站点优先使用时刻表坐标，必要时仅尝试 3km 内同名 OSM 站点锚点并记录匹配。客运会让线允许带惩罚通行，编组场与专用支线排除。广州白云改造后旧货运标签的局部修正、广茂客车北绕广珠线的限定例外及出处见 `config/osm-routing-overrides.json`。
 
 ```sh
 python -m pip install -r scripts/railway/requirements.txt
@@ -103,7 +106,9 @@ OSM 的 `railway:traffic_mode=freight` 现在作为软约束：仍满足车种�
 按站点对汇总缺口：`python scripts/summarize-route-gaps.py`，生成 `public/timetable/remaining-route-gaps.csv`，含全部涉及车次及失败原因。
 
 
-本轮完整调查覆盖前一轮剩余的 101 对站点、267 个车次区间，逐对结论见 [调查报告](reports/route-gap-investigation.md)。`scripts/diagnose-route-gaps.py` 的放宽规则仅产生诊断候选，不会修改生产几何。正式寻路使用逐条审核的走廊、停站条件和轨道 ID；`config/passenger-track-overrides.json` 仅放行鸡西—柳毛间约 54m 的特定站场连接轨道，其他编组场轨道仍然禁止。
+## 11 月历史库的缺线调查
+
+当时的完整调查覆盖前一轮剩余的 101 对站点、267 个车次区间，逐对结论见 [调查报告](reports/route-gap-investigation.md)。`scripts/diagnose-route-gaps.py` 的放宽规则仅产生诊断候选，不会修改生产几何。正式寻路使用逐条审核的走廊、停站条件和轨道 ID；`config/passenger-track-overrides.json` 仅放行鸡西—柳毛间约 54m 的特定站场连接轨道，其他编组场轨道仍然禁止。
 
 中老境外缺口通过补充同日期的 [Geofabrik 老挝数据](https://download.geofabrik.de/asia/laos.html) 解决；保留独立下载 URL、SHA-256 和合并来源。使用 `scripts/extract-osm-rail-index.py` 分别提取两个国家的索引，使用 `scripts/extract-osm-rail-ferries.py` 从中国 PBF 提取已审核的铁路轮渡，然后用 `scripts/merge-rail-indexes.py --input 中国索引 --input 老挝索引 --input 轮渡索引 --output 合并索引` 合并。调整保留的轨道集合后必须使用新的图缓存或删除旧缓存。
 

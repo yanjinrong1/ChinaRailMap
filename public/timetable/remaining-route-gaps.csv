@@ -1,1 +1,121 @@
 ﻿起站ID,起站,终站ID,终站,缺口车次区间数,原因及数量,涉及车次
+KBU,淮北西,OZU,宿州西,59,"{""station-not-on-allowed-railway"": 59}",G7519 G7520 G7605 G7620 G7635 G7636 G7695 G7696 G7764 G7766 G7792 G9397 G9398 G9419 G9420 G9421 G9422 T1669 T1670 T1741 T1742 T271 T272 T5131 T5132 T5133 T5134 T5135 T5136 T5137 T5138 T5139 T5140 T5141 T5142 T5143 T5144 T5146 T5151 T5152 T5153 T5154 T5155 T5156 T7420 T7425 T7427 T7428 T7674 T7721 T7759 T7760 T8257 T8259 T8325 T8326 T9184 T9271 T9272
+IQP,雄安,RQI,任丘西,40,"{""station-not-on-allowed-railway"": 40}",G751 T102 T103 T105 T113 T124 T1276 T129 T1290 T133 T146 T153 T158 T159 T161 T162 T172 T1722 T1739 T180 T185 T189 T193 T2634 T3486 T3494 T6722 T6723 T6724 T6729 T6730 T6731 T6734 T6739 T6741 T6752 T6756 T6758 T6770 T9728
+HOI,衡水南,SJI,肃宁河间,30,"{""station-not-on-allowed-railway"": 30}",G5092 T104 T108 T118 T121 T1216 T123 T124 T125 T127 T154 T1720 T184 T186 T187 T191 T195 T2625 T2636 T3492 T4111 T6729 T6733 T6735 T6738 T6739 T6742 T6754 T6766 T9728
+IQP,雄安,SJI,肃宁河间,29,"{""station-not-on-allowed-railway"": 29}",G5092 T104 T108 T118 T121 T1216 T123 T125 T127 T154 T171 T1720 T173 T184 T186 T187 T191 T195 T2625 T2636 T3492 T4111 T6733 T6735 T6738 T6740 T6742 T6754 T6766
+BMH,蚌埠南,GZU,固镇南,27,"{""station-not-on-allowed-railway"": 27}",G7605 G7620 G7652 G7764 G7794 G8973 G9397 G9398 T272 T5112 T5114 T5118 T5120 T5124 T5126 T5132 T5134 T5136 T5139 T5140 T5142 T5143 T5146 T7415 T7427 T7428 T8326
+KBU,淮北西,UUH/,徐州东,27,"{""station-not-on-allowed-railway"": 27}",G7605 G7620 G7635 G7636 G7695 G7696 G7764 G7766 G9420 G9421 G9422 T1669 T1741 T272 T5135 T5146 T5156 T7420 T7425 T7427 T7677 T7721 T8259 T8325 T8326 T9060 T9272
+HOI,衡水南,SZI,深州东,26,"{""station-not-on-allowed-railway"": 26}",T105 T115 T117 T1292 T133 T152 T159 T160 T164 T1739 T175 T180 T183 T193 T196 T3484 T3494 T3496 T4105 T6732 T6734 T6740 T6741 T6756 T6758 T6770
+HMU,海门,NWH,南通东,20,"{""station-not-on-allowed-railway"": 20}",D5418 D5422 D5426 D5430 D5432 D5434 D5438 D5440 D5462 D5464 D5466 N144 V1984 V1986 V262 V264 V564 V566 Z151 Z152
+HOI,衡水南,RQI,任丘西,20,"{""station-not-on-allowed-railway"": 20}",G751 T102 T103 T113 T1276 T129 T1290 T146 T153 T158 T161 T162 T1722 T185 T189 T2634 T3486 T6730 T6731 T6752
+KBU,淮北西,QSH,萧县北,20,"{""station-not-on-allowed-railway"": 20}",G7792 G9397 G9419 T1670 T1742 T271 T5132 T5133 T5134 T5137 T5140 T5151 T5152 T5153 T5154 T5155 T7759 T7760 T8257 T9271
+VVK,临清东,VXK,聊城西,20,"{""excessive-detour"": 20}",T101 T107 T1216 T1218 T125 T1278 T152 T155 T157 T159 T1614 T179 T180 T183 T184 T2812 T3492 T3494 T3496 T3498
+LPU,利辛,MCU,蒙城,18,"{""station-not-on-allowed-railway"": 18}",G7652 G7654 T5112 T5114 T5116 T5118 T5120 T5122 T5126 T5128 T5130 T5151 T5155 T5156 T7420 T7721 T8257 T8259
+QMB,庆安南,TLB,铁力,17,"{""station-not-on-allowed-railway"": 17}",K8002 K8003 K8004 K8008 K8011 K8012 K8013 K8015 K8016 K9111 K9112 K9113 K9114 T519 T712 T961 T962
+FXU,阜阳西,LPU,利辛,15,"{""station-not-on-allowed-railway"": 15}",G7652 G7654 T5112 T5114 T5116 T5120 T5126 T5128 T5130 T5155 T5156 T7420 T7721 T8257 T8259
+GLA,广州莲花山,HBA,虎门北,15,"{""excessive-detour"": 15}",C7221 C7222 C7223 C7224 C7225 C7226 C7227 C7228 C7229 C7232 C7234 C7236 C7238 C7240 C7242
+GZU,固镇南,OZU,宿州西,15,"{""station-not-on-allowed-railway"": 15}",G7605 G7620 G7764 G7794 G8973 G9397 G9398 T272 T5136 T5140 T5143 T5146 T7427 T7428 T8326
+QMB,庆安南,SGB,绥化南,14,"{""station-not-on-allowed-railway"": 14}",K8002 K8003 K8012 K8013 K8015 K8016 K9111 K9112 K9113 K9114 T519 T712 T961 T962
+IQP,雄安,SZI,深州东,13,"{""station-not-on-allowed-railway"": 13}",T115 T117 T1292 T152 T160 T164 T175 T183 T196 T3484 T3496 T4105 T6732
+OJU,双堆集,OZU,宿州西,13,"{""station-not-on-allowed-railway"": 13}",G1747 G7635 G7636 T5132 T5133 T5134 T5139 T5142 T5144 T5152 T5153 T5154 T7415
+IHP,衡水北,WYI,武邑,11,"{""station-not-on-allowed-railway"": 11}",K6601 K6603 K6604 K6609 K6610 K6611 K6612 K6613 K6614 K6615 K6616
+RQI,任丘西,SZI,深州东,11,"{""station-not-on-allowed-railway"": 11}",T105 T159 T1739 T180 T193 T6722 T6723 T6734 T6741 T6758 T6770
+TWK,台前东,VXK,聊城西,11,"{""station-not-on-allowed-railway"": 11}",T115 T123 T1290 T145 T153 T1614 T1722 T185 T191 T3154 T5452
+HIH,海安,NWH,南通东,10,"{""station-not-on-allowed-railway"": 10}",D5432 D5440 N144 V1984 V1986 V564 V566 Z362 Z364 Z65
+FCI,阜城南,WYI,武邑,9,"{""station-not-on-allowed-railway"": 9}",K6601 K6604 K6609 K6611 K6612 K6613 K6614 K6615 K6616
+GUH,巢湖东,KJU,含山,9,"{""station-not-on-allowed-railway"": 9}",G7522 G7524 T191 T193 T3152 T3154 T3278 T8325 T8326
+RQI,任丘西,SJI,肃宁河间,9,"{""station-not-on-allowed-railway"": 9}",T124 T133 T172 T3494 T6724 T6729 T6739 T6756 T9728
+AJK,遥墙机场,MDK,济南东,8,"{""station-not-on-allowed-railway"": 8}",T6987 T6988 T6989 T6990 T6991 T6992 T6993 T6994
+AXB,伊春西,RYB,日月峡,7,"{""station-not-on-allowed-railway"": 7}",K8005 K8008 K8016 K9111 K9112 K9113 K9114
+GZU,固镇南,MCU,蒙城,7,"{""station-not-on-allowed-railway"": 7}",G7652 T5112 T5114 T5118 T5120 T5124 T5126
+MCU,蒙城,OZU,宿州西,7,"{""station-not-on-allowed-railway"": 7}",T5151 T5155 T5156 T7420 T7721 T8257 T8259
+NWH,南通东,RBH,如皋,7,"{""station-not-on-allowed-railway"": 7}",D5426 D5430 D5434 D5436 N142 Z151 Z152
+RYB,日月峡,TLB,铁力,7,"{""station-not-on-allowed-railway"": 7}",K8005 K8008 K8016 K9111 K9112 K9113 K9114
+AJK,遥墙机场,MPK,济阳,6,"{""station-not-on-allowed-railway"": 6}",T6987 T6988 T6989 T6991 T6992 T6993
+BIK,滨州,KMK,惠民,6,"{""station-not-on-allowed-railway"": 6}",T6987 T6988 T6989 T6991 T6992 T6993
+BRI,泊头东,CBP,沧州西,6,"{""station-not-on-allowed-railway"": 6}",K6601 K6609 K6610 K6611 K6614 K6615
+KMK,惠民,OHK,商河,6,"{""station-not-on-allowed-railway"": 6}",T6987 T6988 T6989 T6991 T6992 T6993
+MPK,济阳,OHK,商河,6,"{""station-not-on-allowed-railway"": 6}",T6987 T6988 T6989 T6991 T6992 T6993
+NWH,南通东,QOU,启东,6,"{""station-not-on-allowed-railway"": 6}",D5436 N142 Z362 Z364 Z65 Z66
+NWH,南通东,UTH,泰州,6,"{""station-not-on-allowed-railway"": 6}",D5418 D5422 D5438 V262 V264 Z66
+VUQ,海口,XJQ,徐闻,6,"{""disconnected-allowed-network"": 6}",V458 V511 V512 Z112 Z1288 Z386
+VUQ,海口,ZWQ,湛江西,6,"{""disconnected-allowed-network"": 6}",V457 Z114 Z1286 Z384 Z55 Z56
+AGK,阳谷东,VXK,聊城西,5,"{""station-not-on-allowed-railway"": 5}",T161 T1613 T1720 T184 T2626
+BMH,蚌埠南,MCU,蒙城,5,"{""station-not-on-allowed-railway"": 5}",G7654 T5116 T5122 T5128 T5130
+BMH,蚌埠南,OJU,双堆集,5,"{""station-not-on-allowed-railway"": 5}",G1747 G7635 G7636 T5133 T5144
+BTI,泊头西,CBP,沧州西,5,"{""station-not-on-allowed-railway"": 5}",K6603 K6604 K6612 K6613 K6616
+DKM,大理,KMM,昆明,5,"{""disconnected-allowed-network"": 5}",Y889 Y890 Y894 Y896 Y898
+EDE,宜宾东,YXE,宜宾西,5,"{""excessive-detour"": 5}",T8553 T8568 T8572 T8575 T8637
+GZU,固镇南,OJU,双堆集,5,"{""station-not-on-allowed-railway"": 5}",T5132 T5134 T5139 T5142 T7415
+KDK,菏泽东,TWK,台前东,5,"{""station-not-on-allowed-railway"": 5}",T123 T145 T153 T1614 T3154
+SJI,肃宁河间,SZI,深州东,5,"{""station-not-on-allowed-railway"": 5}",T133 T171 T3494 T6740 T6756
+TWK,台前东,YPK,郓城,5,"{""station-not-on-allowed-railway"": 5}",T115 T1290 T1722 T185 T191
+BTI,泊头西,FCI,阜城南,4,"{""station-not-on-allowed-railway"": 4}",K6604 K6612 K6613 K6616
+DHO,德令哈,YRO,大柴旦东,4,"{""station-not-on-allowed-railway"": 4}",V7781 V7782 V7973 V7974
+FCI,阜城南,JHI,交河,4,"{""station-not-on-allowed-railway"": 4}",K6601 K6611 K6614 K6615
+FXU,阜阳西,YQU,颍泉北,4,"{""station-not-on-allowed-railway"": 4}",T5118 T5122 T5151 T5154
+KJU,含山,ZPU,郑蒲港,4,"{""station-not-on-allowed-railway"": 4}",G7522 G7524 T3278 T8326
+MNU,马鞍山南,OMH,马鞍山东,4,"{""disconnected-allowed-network"": 4}",T3152 T3154 T3276 T3278
+VJM,琅勃拉邦,VOM,万荣,4,"{""station-not-on-allowed-railway"": 4}",D884 D886 D887 D888
+VOM,万荣,YTM,万象,4,"{""station-not-on-allowed-railway"": 4}",D884 D886 D887 D888
+XRO,锡铁山,YRO,大柴旦东,4,"{""station-not-on-allowed-railway"": 4}",V7781 V7782 V7973 V7974
+AGK,阳谷东,KDK,菏泽东,3,"{""station-not-on-allowed-railway"": 3}",T161 T1720 T2626
+AHQ,四会,UWQ,鼎湖东,3,"{""station-not-on-allowed-railway"": 3}",C7654 C7665 C7694
+AHQ,四会,WWQ,大旺,3,"{""station-not-on-allowed-railway"": 3}",C7654 C7665 C7694
+ARQ,三水北,NAQ,云东海,3,"{""station-not-on-allowed-railway"": 3}",C7654 C7665 C7694
+ARQ,三水北,NSQ,狮山北,3,"{""station-not-on-allowed-railway"": 3}",C7654 C7665 C7694
+BRI,泊头东,JHI,交河,3,"{""station-not-on-allowed-railway"": 3}",K6610 K6611 K6614
+FXA,佛山西,KSQ,狮山,3,"{""station-not-on-allowed-railway"": 3}",C7654 C7665 C7694
+FXU,阜阳西,MCU,蒙城,3,"{""station-not-on-allowed-railway"": 3}",T5124 T5152 T5153
+IHP,衡水北,SJI,肃宁河间,3,"{""station-not-on-allowed-railway"": 3}",T172 T173 T6724
+IHP,衡水北,SZI,深州东,3,"{""station-not-on-allowed-railway"": 3}",T171 T6722 T6723
+ITW,新津南,SME,寿安,3,"{""station-not-on-allowed-railway"": 3}",C1684 C1686 C1688
+KBU,淮北西,PLH,淮北北,3,"{""station-not-on-allowed-railway"": 3}",G9398 T7428 T7674
+KJU,含山,MNU,马鞍山南,3,"{""station-not-on-allowed-railway"": 3}",T3152 T3154 T8325
+KMM,昆明,KOM,昆明南,3,"{""disconnected-allowed-network"": 3}",Y890 Y896 Y898
+KSQ,狮山,NSQ,狮山北,3,"{""station-not-on-allowed-railway"": 3}",C7654 C7665 C7694
+LPU,利辛,YQU,颍泉北,3,"{""station-not-on-allowed-railway"": 3}",T5118 T5122 T5151
+LUE,泸州,YXE,宜宾西,3,"{""excessive-detour"": 3}",G8659 T9551 T9553
+MCU,蒙城,OJU,双堆集,3,"{""station-not-on-allowed-railway"": 3}",T5152 T5153 T5154
+NAQ,云东海,WWQ,大旺,3,"{""station-not-on-allowed-railway"": 3}",C7654 C7665 C7694
+NVQ,鼎湖山,UWQ,鼎湖东,3,"{""station-not-on-allowed-railway"": 3}",C7654 C7665 C7694
+NVQ,鼎湖山,WZQ,端州,3,"{""station-not-on-allowed-railway"": 3}",C7654 C7665 C7694
+PJE,蒲江,SME,寿安,3,"{""station-not-on-allowed-railway"": 3}",C1684 C1688 C1690
+VBM,磨丁,VFM,孟赛,3,"{""station-not-on-allowed-railway"": 3}",D886 D887 D888
+VFM,孟赛,VJM,琅勃拉邦,3,"{""station-not-on-allowed-railway"": 3}",D886 D887 D888
+AJK,遥墙机场,BIK,滨州,2,"{""station-not-on-allowed-railway"": 2}",T6990 T6994
+BMH,蚌埠南,KBU,淮北西,2,"{""station-not-on-allowed-railway"": 2}",T7677 T9182
+BRI,泊头东,BTI,泊头西,2,"{""station-not-on-allowed-railway"": 2}",K6601 K6615
+BTI,泊头西,JHI,交河,2,"{""station-not-on-allowed-railway"": 2}",K6601 K6615
+GLZ,桂林,SWZ,三江南,2,"{""excessive-detour"": 2}",K8250 K8251
+HYT,花园口,ZUT,庄河北,2,"{""disconnected-allowed-network"": 2}",V5025 V5026
+JZT,金州,XDT,杏树屯,2,"{""disconnected-allowed-network"": 2}",V5025 V5026
+KJU,含山,OMH,马鞍山东,2,"{""station-not-on-allowed-railway"": 2}",T191 T193
+KOM,昆明南,PEM,普洱,2,"{""disconnected-allowed-network"": 2}",Y890 Y898
+PUT,皮口,XDT,杏树屯,2,"{""station-not-on-allowed-railway"": 2}",V5025 V5026
+AGK,阳谷东,LMK,梁山,1,"{""station-not-on-allowed-railway"": 1}",T184
+AGK,阳谷东,YPK,郓城,1,"{""station-not-on-allowed-railway"": 1}",T1613
+BRI,泊头东,FCI,阜城南,1,"{""station-not-on-allowed-railway"": 1}",K6609
+BTI,泊头西,WYI,武邑,1,"{""station-not-on-allowed-railway"": 1}",K6603
+CAU,常熟,NWH,南通东,1,"{""station-not-on-allowed-railway"": 1}",D5466
+CWT,城子坦,PUT,皮口,1,"{""station-not-on-allowed-railway"": 1}",V5026
+ECH,宣城,OWH,当涂东,1,"{""excessive-detour"": 1}",T7180
+ENM,西双版纳,KOM,昆明南,1,"{""disconnected-allowed-network"": 1}",Y896
+FZS,福州,ZIS,支提山,1,"{""excessive-detour"": 1}",V4748
+GUH,巢湖东,MNU,马鞍山南,1,"{""disconnected-allowed-network"": 1}",T3276
+HBB,哈尔滨,QMB,庆安南,1,"{""station-not-on-allowed-railway"": 1}",K8011
+HPD,葫芦岛北,PVD,盘锦,1,"{""excessive-detour"": 1}",V388
+HYT,花园口,PUT,皮口,1,"{""station-not-on-allowed-railway"": 1}",V5025
+JHI,交河,WYI,武邑,1,"{""station-not-on-allowed-railway"": 1}",K6610
+JOD,锦州南,PVD,盘锦,1,"{""excessive-detour"": 1}",Z188
+KMM,昆明,MZM,蒙自,1,"{""disconnected-allowed-network"": 1}",V5799
+KYB,呼兰北,QMB,庆安南,1,"{""station-not-on-allowed-railway"": 1}",K8008
+LMK,梁山,TWK,台前东,1,"{""station-not-on-allowed-railway"": 1}",T5452
+MCU,蒙城,YQU,颍泉北,1,"{""station-not-on-allowed-railway"": 1}",T5154
+NEE,南溪,YXE,宜宾西,1,"{""excessive-detour"": 1}",T8587
+NWH,南通东,NXU,南通西,1,"{""station-not-on-allowed-railway"": 1}",D5464
+NWH,南通东,ZAU,张家港,1,"{""station-not-on-allowed-railway"": 1}",D5462
+QMB,庆安南,XWB,兴隆镇西,1,"{""station-not-on-allowed-railway"": 1}",K8004
+SME,寿安,TIE,天府机场,1,"{""station-not-on-allowed-railway"": 1}",C1690
+SME,寿安,YAE,雅安,1,"{""station-not-on-allowed-railway"": 1}",C1686
+VBM,磨丁,VJM,琅勃拉邦,1,"{""station-not-on-allowed-railway"": 1}",D884

@@ -20,8 +20,12 @@ test('every timetable leg has geometry or an explicit automated audit failure',(
  assert.equal(unresolved,audit.unresolvedTrainLegs);assert.ok(inferred>30000);
 });
 
+// These corridor and station regressions refer to the reviewed November network.
+const archive=new URL('../public/timetable/snapshots/gtfs-20261124-112841/',import.meta.url);
+const archived=name=>JSON.parse(fs.readFileSync(new URL(name+'.json',archive)));
+const archivedRoutes=()=>readRouteData(new URL('routes.json',archive));
 test('all Baiyun to Zhaoqing missing legs use the documented northern Guangmao diversion',()=>{
- const data=read('data'),g=readRouteData(),audit=read('routing-audit');let checked=0;
+ const data=archived('data'),g=archivedRoutes(),audit=archived('routing-audit');let checked=0;
  for(const train of data.trains)for(let i=1;i<train.stops.length;i++){
   const pair=[train.stops[i-1],train.stops[i]].sort().join('|');if(pair!=='GBA|ZVQ')continue;
   const segment=g.segments[g.trainRoutes[train.id].legs[pair]];assert.ok(segment,train.code);checked++;
@@ -34,7 +38,7 @@ test('all Baiyun to Zhaoqing missing legs use the documented northern Guangmao d
 });
 
 test('reviewed OSM station corrections agree with the geometry coordinate registry',()=>{
- const data=read('data'),g=readRouteData();
+ const data=archived('data'),g=archivedRoutes();
  const corrections=JSON.parse(fs.readFileSync(new URL('../config/station-coordinate-overrides.json',import.meta.url)));
  for(const correction of corrections){
   const station=data.stations.find(s=>s.id===correction.id);assert.ok(station);
@@ -43,7 +47,7 @@ test('reviewed OSM station corrections agree with the geometry coordinate regist
  }
 });
 test('Taiyuan-Shijiazhuang North and Guilin North-Liuzhou have audited mixed-traffic geometry',()=>{
- const data=read('data'),g=readRouteData();
+ const data=archived('data'),g=archivedRoutes();
  for(const [pair,corridor]of [['TYV|VVP','shitai'],['GBZ|LZZ','hengliu']]){
   let checked=0;
   for(const train of data.trains){
@@ -59,7 +63,7 @@ test('Taiyuan-Shijiazhuang North and Guilin North-Liuzhou have audited mixed-tra
 });
 
 test('rail ferry and cross-border gaps have real attributed geometry',()=>{
- const data=read('data'),g=readRouteData();
+ const data=archived('data'),g=archivedRoutes();
  const stationByName=new Map(data.stations.map(s=>[s.name,s.id]));
  for(const [a,b,maxKm,proof]of [['鸡西','柳毛',30,'passengerTrackOverrides'],['太原','汾河',20,'mixedTrafficCorridors'],['昆明','玉溪',130,'mixedTrafficCorridors']]){
   const pair=[stationByName.get(a),stationByName.get(b)].sort().join('|');let count=0;

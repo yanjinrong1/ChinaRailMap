@@ -1,0 +1,19 @@
+Timetable, station coordinates, and upstream route shapes:
+© wensimehrp (Jeremy Gao), chinese-railway-gtfs contributors.
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+https://github.com/wensimehrp/chinese-railway-gtfs
+Original release: gtfs-20261124-112841, published 2026-11-24.
+Timetable upstream: RailGo-Parser. Station coordinates: OpenStreetMap.
+Changes: GTFS to application JSON; simplified train-specific route shapes;
+operator/category isolation; per-train stop matching (750 m limit);
+calendar dates preserved; Guangdong Intercity operator corrections.
+Missing train legs are inferred on an attributed OSM railway graph, with train category,
+operator and scoped exception rules. Inferred geometry is not an official train track.
+OSM-derived railway geometry: © OpenStreetMap contributors, ODbL 1.0.
+https://www.openstreetmap.org/copyright
+Extracts by Geofabrik: https://download.geofabrik.de/asia/china.html
+The exact extract date, SHA256 and inference provenance are in routes.json metadata.
+The complete derived geometry database is available in the GitHub source routes.json and geometry/*.json;
+the deployed browser geometry is split into timetable/geometry/*.json.
+Railway geometry is a source reference and is not a fully verified train itinerary.

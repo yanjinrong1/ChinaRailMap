@@ -19,6 +19,10 @@ z=zipfile.ZipFile(path)
 def rows(name):return csv.DictReader(io.TextIOWrapper(z.open(name),encoding='utf-8-sig',newline=''))
 def date(s):return f'{s[:4]}-{s[4:6]}-{s[6:]}'
 feed=next(rows('feed_info.txt'))
+# RailGo-Parser 0468d343: 2026-12-28 numbering reform (铁客〔2026〕74号).
+new_numbering=date(feed['feed_version']) >= '2026-12-28'
+emu_prefixes={'D','K','T'} if new_numbering else {'D'}
+high_speed_prefixes={'G','X'} if new_numbering else {'G'}
 services=defaultdict(list)
 for r in rows('calendar_dates.txt'):
  if r['exception_type']=='1':services[r['service_id']].append(date(r['date']))
@@ -37,7 +41,7 @@ for tid,t in list(trips.items()):
   skipped.append(tid);del trips[tid];continue
  t['stops']=ids;t['times']=[[r[2],r[3]]for r in stops];frequency.update(ids)
  prefix=t['code'][:1].upper()
- t['category']='high-speed-emu' if prefix=='G' else 'emu' if prefix=='D' else 'intercity-emu' if prefix=='C' else 'suburban' if prefix=='S' else 'conventional' if prefix in 'ZKTVNYL' or prefix.isdigit() else 'unknown'
+ t['category']='high-speed-emu' if prefix in high_speed_prefixes else 'emu' if prefix in emu_prefixes else 'intercity-emu' if prefix=='C' else 'suburban' if prefix=='S' else 'conventional' if prefix in 'ZKTVNYL' or prefix.isdigit() else 'unknown'
  rule=operator_config['guangdongIntercity'];lo_lat,lo_lng,hi_lat,hi_lng=rule['bounds']
  if prefix in rule['prefixes'] and any(stations[id]['name'] in rule['distinctiveStations'] for id in ids) and all(lo_lat<=stations[id]['lat']<=hi_lat and lo_lng<=stations[id]['lng']<=hi_lng for id in ids):
   t['operator']=rule['operator'];t['operatorEvidence']='Guangdong corridor + distinctive stations + train prefix'

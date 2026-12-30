@@ -3,12 +3,12 @@ import {stationPriorities,stationWorldPoint,selectionTransition,selectedPaths,vi
 import {reachable}from './network.js';
 const d=JSON.parse(fs.readFileSync(new URL('../public/timetable/data.json',import.meta.url)));
 test('two picks select a destination; removing origin promotes destination and recalculates direction',()=>{
- const origin=d.stations.find(s=>s.name==='珠海').id,result=reachable(d,origin,'2026-11-26');const dest=[...result.destinations.keys()][0];
+ const origin=d.stations.find(s=>s.name==='珠海').id,result=reachable(d,origin,d.metadata.updatedAt);const dest=[...result.destinations.keys()][0];
  let state=selectionTransition({origin:null,destination:null},{type:'pick',id:origin});assert.equal(state.origin,origin);
  state=selectionTransition(state,{type:'pick',id:dest},new Set(result.destinations.keys()));assert.deepEqual(state,{origin,destination:dest});
  assert.ok(selectedPaths(result,dest).every(t=>t.path[0]===origin&&t.path.at(-1)===dest));
  state=selectionTransition(state,{type:'remove-origin'});assert.deepEqual(state,{origin:dest,destination:null});
- const promoted=reachable(d,state.origin,'2026-11-26');assert.ok(promoted.services.every(t=>t.path[0]===dest));
+ const promoted=reachable(d,state.origin,d.metadata.updatedAt);assert.ok(promoted.services.every(t=>t.path[0]===dest));
  assert.deepEqual(selectionTransition(state,{type:'remove-origin'}),{origin:null,destination:null});
 });
 test('removing destination retains origin; unreachable picks never infer transfers',()=>{
@@ -17,7 +17,7 @@ test('removing destination retains origin; unreachable picks never infer transfe
  assert.deepEqual(selectedPaths(null,null),[]);assert.deepEqual(selectedPaths({services:[1],destinations:new Map()},'missing'),[]);
 });
 test('frequency drives size, colors, and zoom visibility; low zoom stays sparse',()=>{
- const ranked=stationPriorities(d,'2026-11-26');assert.ok(ranked[0].frequency>ranked.at(-1).frequency);assert.ok(ranked[0].radius>ranked.at(-1).radius);assert.equal(ranked[0].tier,'major');
+ const ranked=stationPriorities(d,d.metadata.updatedAt);assert.ok(ranked[0].frequency>ranked.at(-1).frequency);assert.ok(ranked[0].radius>ranked.at(-1).radius);assert.equal(ranked[0].tier,'major');
  const visible=visibleStations(ranked,{zoom:4,contains:()=>true,origin:null,destination:null,reachableIds:new Set(),project:s=>({x:s.lng*10,y:s.lat*10})});
  assert.ok(visible.length<=100);assert.ok(visible.every(s=>s.minZoom<=4));
  const low=ranked.find(s=>s.minZoom>=8);assert.ok(!visible.some(s=>s.id===low.id));
@@ -32,7 +32,7 @@ test('viewport culling and collision avoidance never remove selected endpoints',
 });
 
 test('regional hubs appear early without inflating their actual-frequency symbols',()=>{
- const ranked=stationPriorities(d,'2026-11-27'),byName=new Map(ranked.map(s=>[s.name,s]));
+ const ranked=stationPriorities(d,d.metadata.updatedAt),byName=new Map(ranked.map(s=>[s.name,s]));
  for(const name of ['乌鲁木齐','喀什','拉萨','哈密','和田']){
   const s=byName.get(name);assert.ok(s.frequency>0);assert.ok(s.minZoom<=4,`${name}: ${s.minZoom}`);assert.ok(s.regionalRepresentative);
  }
@@ -47,7 +47,7 @@ test('regional hubs appear early without inflating their actual-frequency symbol
  }
 });
 test('world-based membership stays stable while panning and grows with zoom',()=>{
- const ranked=stationPriorities(d,'2026-11-27');
+ const ranked=stationPriorities(d,d.metadata.updatedAt);
  const view=(zoom,dx=0)=>visibleStations(ranked,{zoom,contains:()=>true,origin:null,destination:null,reachableIds:new Set(),project:s=>{const p=stationWorldPoint(s,zoom);return {x:p.x+dx,y:p.y+dx};}});
  assert.deepEqual(view(4).map(s=>s.id),view(4,137).map(s=>s.id));
  const at5=new Set(view(5).map(s=>s.id));assert.ok(view(4).every(s=>at5.has(s.id)));

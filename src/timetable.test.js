@@ -26,7 +26,7 @@ test('published snapshot is valid, keeps real stop order and includes calendars 
  assert.equal(d.metadata.kind,'snapshot');assert.ok(d.trains.length>10000);assert.ok(d.stations.length>3000);
  for(const t of d.trains){assert.equal(t.times.length,t.stops.length);assert.ok(d.services[t.serviceId]?.length);assert.ok(!t.code.startsWith('DEMO'));}
  const origin=d.stations.find(s=>s.name==='珠海'),target=d.stations.find(s=>s.name==='北京西');
- const r=reachable(d,origin.id,'2026-11-26');assert.ok(r.destinations.get(target.id)?.some(t=>t.code==='G1044'));assert.equal(reachable(d,origin.id,'2030-01-01').services.length,0);
+ const r=reachable(d,origin.id,d.metadata.updatedAt);assert.ok(r.destinations.get(target.id)?.some(t=>t.code==='T4'));assert.equal(reachable(d,origin.id,'2030-01-01').services.length,0);
 });
 
 test('compact day offsets support multi-day trips and boarding after midnight',()=>{

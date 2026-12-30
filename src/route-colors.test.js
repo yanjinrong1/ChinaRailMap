@@ -3,10 +3,16 @@ import {trainRouteClass}from './route-colors.js';import {coloredDisplayRoutes,of
 const project=([x,y])=>({x,y});
 test('current snapshot train categories consistently match requested visual groups',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../public/timetable/data.json',import.meta.url)));
+ for(const prefix of ['K','T']){
+  const current=data.trains.find(t=>t.code.startsWith(prefix));
+  assert.equal(current.category,'emu');
+  assert.equal(trainRouteClass(current),'highspeed');
+  assert.equal(trainRouteClass({...current,category:"conventional"}),'conventional');
+ }
  const categories={'high-speed-emu':'highspeed',emu:'highspeed','intercity-emu':'intercity',suburban:'intercity',conventional:'conventional'};
  for(const train of data.trains)assert.equal(trainRouteClass(train),categories[train.category],train.code);
- assert.equal(trainRouteClass(data.trains.find(t=>t.code==='D84')),'highspeed'); // Display group, not a permission to use high-speed-only tracks.
- assert.equal(trainRouteClass(data.trains.find(t=>t.code==='C4962')),'intercity');
+ assert.equal(trainRouteClass(data.trains.find(t=>t.code.startsWith('D'))),'highspeed'); // Display group, not a permission to use high-speed-only tracks.
+ assert.equal(trainRouteClass(data.trains.find(t=>t.code.startsWith('C'))),'intercity');
 });
 test('shared and reversed tracks retain all service colors without duplicate parallel geometry',()=>{
  const a=[[0,0],[10,0],[20,0]],routes=[{pair:'A|B',coordinates:a,routeClass:'highspeed'},{pair:'A|B',coordinates:[...a].reverse(),routeClass:'conventional'},{pair:'A|B',coordinates:a,routeClass:'intercity'},{pair:'A|B',coordinates:a,routeClass:'highspeed'}];

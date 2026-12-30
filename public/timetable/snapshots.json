@@ -1,11 +1,18 @@
 {
   "version": 1,
-  "current": "gtfs-20261124-112841",
+  "current": "gtfs-20261230-074004",
   "snapshots": [
+    {
+      "id": "gtfs-20261230-074004",
+      "date": "2026-12-30",
+      "base": "/timetable/",
+      "validFrom": "2026-12-15",
+      "validTo": "2027-03-21"
+    },
     {
       "id": "gtfs-20261124-112841",
       "date": "2026-11-24",
-      "base": "/timetable/",
+      "base": "/timetable/snapshots/gtfs-20261124-112841/",
       "validFrom": "2026-11-09",
       "validTo": "2027-02-13"
     }

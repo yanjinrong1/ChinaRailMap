@@ -42,3 +42,21 @@ test('runtime geometry skips audit-only tables while retaining shared routes and
  const g=await loadSnapshotGeometry('',async url=>{calls.push(url);return {ok:true,json:async()=>structuredClone(responses[url])};},{runtime:true});
  assert.equal(g.topology.sectionIds,undefined);assert.equal(g.topology.trainPaths,undefined);assert.ok(g.topology.legs);assert.ok(calls.every(url=>!/sectionIds|trainPaths/.test(url)));
 });
+
+test('the post-December 28 default and November archive retain distinct G1 itineraries',()=>{
+ const root=new URL('../public/timetable/',import.meta.url);
+ const index=JSON.parse(fs.readFileSync(new URL('snapshots.json',root)));
+ const current=index.snapshots.find(s=>s.id===index.current);
+ assert.ok(current.date>='2026-12-28');
+ for(const [entry,start,end] of [[current,'北京西','长沙南'],[index.snapshots.find(s=>s.id==='gtfs-20261124-112841'),'北京南','上海虹桥']]){
+  const base=new URL('..'+entry.base,root);
+  const read=name=>JSON.parse(fs.readFileSync(new URL(name+'.json',base)));
+  const data=read('data'),routes=read('routes');
+  assert.equal(data.metadata.release,entry.id);
+  assert.equal(routes.metadata.snapshot,entry.date);
+  const train=data.trains.find(t=>t.code==='G1'&&data.services[t.serviceId].includes(entry.date));
+  const names=new Map(data.stations.map(s=>[s.id,s.name]));
+  assert.deepEqual([names.get(train.stops[0]),names.get(train.stops.at(-1))],[start,end]);
+  assert.deepEqual(routes.trainRoutes[train.id].stops,train.stops);
+ }
+});
